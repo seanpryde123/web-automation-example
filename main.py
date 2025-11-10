@@ -11,8 +11,8 @@ class WebAuto:
     def __init__(self):
         #load options
         chrome_options = Options()
-        #chrome_options.add_argument("-- disable-search-engine-choice-screen")
-
+        #chrome_options.add_argument("-- disable-search-engine-choice-screen") #enable if you get search engine choice screen
+        #set default downloads path to project directory
         downloads_path = os.getcwd()
         prefs = {'download.default_directory': downloads_path }
         chrome_options.add_experimental_option("prefs", prefs)
@@ -26,8 +26,8 @@ class WebAuto:
     def login(self, username, password):
         self.driver.get("https://demoqa.com/login")
         #locate username and password fields and login button
-        username_field = WebDriverWait(self.driver, 15).until(EC.visibility_of_element_located((By.ID, "userName")))
-        password_field = WebDriverWait(self.driver, 15).until(EC.visibility_of_element_located((By.ID, "password")))
+        username_field = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "userName")))
+        password_field = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "password")))
         login_button = WebDriverWait(self.driver, 30).until(EC.element_to_be_clickable((By.ID, "login")))
 
         #fill in username and password and click login button
@@ -37,13 +37,7 @@ class WebAuto:
 
 
     def fill_text_fields(self,name, email, c_address, p_address):
-        #fill in text box fields
-        """
-        name = 'P Sherman',
-        email = 'PSherman123@SHerman.com',
-        c_address = 'P Sherman, 42 Wallaby Way, Sydney',
-        p_address = 'P Sherman, 42 Wallaby Way, Sydney, Australia, AU45 7TX'
-        """
+
         # locate elements dropdown and text box element
         elements_button = WebDriverWait(self.driver, 15).until(EC.visibility_of_element_located((By.XPATH, '//*[@id="app"]/div/div/div/div[1]/div/div/div[1]/span/div')))
         elements_button.click()
@@ -58,7 +52,7 @@ class WebAuto:
         self.permanent_address_field = WebDriverWait(self.driver, 15).until(EC.visibility_of_element_located((By.ID, 'permanentAddress')))
         self.submit_button = WebDriverWait(self.driver, 15).until(EC.element_to_be_clickable((By.ID, "submit")))
 
-
+        # fill in text box fields
         self.name_field.send_keys(name)
         self.email_field.send_keys(email)
         self.current_address_field.send_keys(c_address)
