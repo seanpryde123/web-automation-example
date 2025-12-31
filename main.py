@@ -24,10 +24,11 @@ class WebAuto:
 
 
     def login(self, username, password):
+        #define URL
         self.driver.get("https://demoqa.com/login")
         #locate username and password fields and login button
-        username_field = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "userName")))
-        password_field = WebDriverWait(self.driver, 5).until(EC.visibility_of_element_located((By.ID, "password")))
+        username_field = WebDriverWait(self.driver, 30).until(EC.visibility_of_element_located((By.ID, "userName")))
+        password_field = WebDriverWait(self.driver, 30).until(EC.visibility_of_element_located((By.ID, "password")))
         login_button = WebDriverWait(self.driver, 30).until(EC.element_to_be_clickable((By.ID, "login")))
 
         #fill in username and password and click login button
@@ -70,6 +71,7 @@ class WebAuto:
 
 
     def close(self):
+        #closes the window
         self.driver.quit()
 
 
